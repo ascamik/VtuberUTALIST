@@ -12,3 +12,40 @@ try {
 } catch (PDOException $e) {
     die("データベース接続エラー: " . $e->getMessage());
 }
+
+
+function adminLoginChk()
+{
+    global $auth;
+    return $auth->isLogged();
+}
+
+function loginUseAcount()
+{
+    global $auth;
+    return $auth->getCurrentSessionUserInfo();
+}
+
+function htmlNavibarLoginChk($maskAcc = 1)
+{
+    if (adminLoginChk()) {
+        // ログインしているアカウントをチェック
+        $user = loginUseAcount();
+        $userEmail = $user['email'];
+        if ($maskAcc) {
+            $userEmail = mb_substr($userEmail, 0, 1) . "******";
+        }
+        putHtmlNavibarV2('admin');
+        print "<div class=\"normalmessage\">アカウント {$userEmail} でログインしています</div>";
+        return 'ok'; //ログイン時の戻り値を呼び出し側で確認してください（予期しないエラー時の未ログイン防止）
+    } else {
+        putHtmlNavibarV2();
+        print "<div class=\"normalmessage\">ログインしていません</div>\n\n";
+        print "<div class=\"normalmessage\"><a href=\"sen_nowusr.php\">ログインはこちら</a></div>\n\n";
+        // $admin = '';
+
+        putHtmlContainerClose();
+        exit;
+        // ここで終了
+    }
+}
