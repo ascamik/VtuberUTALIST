@@ -5,6 +5,7 @@ require_once 'htmlpkg.php';
 require_once 'chckdate.php';
 require_once 'Relsd2cssclass.php';
 require_once 'V2Module.php';
+require_once 'moduleTagParts.php';
 
 //require_once 'OrdrSubNcsv.php';
 //   require_once 'Relsd2cssclass.php';
@@ -32,7 +33,7 @@ if ($vtcode) {
 $title = $vtname . '歌リスト' . '曲名一覧（全曲）';
 $h1 = $vtname;
 $h2 = "曲名一覧表示【全曲】";
-$aditionalcss = '<link rel="stylesheet" href="table-grid-resp-allsonglist.css?b2e5aa43"><link rel="stylesheet" href="allsonglist.css?b2e5aa60">';
+$aditionalcss = '<link rel="stylesheet" href="allsonglist.css?b2e5aa60"><link rel="stylesheet" href="table-grid-resp-allsonglist.css?b2e5aa43">';
 putHtmlHeaderV2($title, $h1,  $h2, $aditionalcss);
 //putHtmlHeader($title, $h2);
 //putHtmlNavibarV2();
@@ -55,7 +56,9 @@ putHtmlHeaderV2($title, $h1,  $h2, $aditionalcss);
         putHtmlVtSelectListNavi();
         ?>
     </div>
-    <div class="search-area"><img src="search_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg">
+    <div class="search-area"><button type="button" class="toggle-icon" id="menuToggle"><img src="filter.svg">
+
+        </button><img src="search_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg">
         <input
             type="text"
             id="searchBox"
@@ -64,38 +67,45 @@ putHtmlHeaderV2($title, $h1,  $h2, $aditionalcss);
         <div id="searchCount"></div>
     </div>
 </div><!--close navicontainerv2 -->
-<div class="tag-cloud"><!-- タグ選択UI  -->
-    <img src="edit_attributes_32dp_1F1F1F_FILL0_wght400_GRAD0_opsz40.svg">
-    <label class="btn-checkbox">
-        <input type="checkbox" name="tag-chkd" value="O1">
-        <span class="btn-content" title="１回のみ歌唱">1回</span>
-    </label>
-    <label class="btn-checkbox">
-        <input type="checkbox" name="tag-chkd" value="WITW">
-        <span class="btn-content" title="半年以内に歌っていない（歌唱歴２回以上）">最近歌ってない</span>
-    </label>
-    <!-- タグ機能が追加された場合、将来ここに追加 -->
-    <div class="genre-ui">
+<div class="menu-wrapper">
+    <div class="tag-cloud" id="flexActions"><!-- タグ選択UI  -->
+        <img src="filter.svg">
         <label class="btn-checkbox">
-            <input type="checkbox" name="genre-chkd" value="PR" checked>
-            <span class="btn-content" title="J-POPなど">P,R</span>
+            <input type="checkbox" name="tag-chkd" value="O1">
+            <span class="btn-content" title="１回のみ歌唱">1回</span>
         </label>
         <label class="btn-checkbox">
-            <input type="checkbox" name="genre-chkd" value="AG" checked>
-            <span class="btn-content" title="アニメ・ゲーム">A,G</span>
+            <input type="checkbox" name="tag-chkd" value="WITW">
+            <span class="btn-content" title="半年以内に歌っていない（歌唱歴２回以上）">最近歌ってない</span>
         </label>
-        <label class="btn-checkbox">
-            <input type="checkbox" name="genre-chkd" value="I" checked>
-            <span class="btn-content" title="The Idolmaster">I</span>
-        </label>
-        <label class="btn-checkbox">
-            <input type="checkbox" name="genre-chkd" value="V" checked>
-            <span class="btn-content" title="ボカロ">V</span>
-        </label>
-        <label class="btn-checkbox">
-            <input type="checkbox" name="genre-chkd" value="o" checked>
-            <span class="btn-content" title="オリ曲・Vシンガー曲">o</span>
-        </label>
+        <!-- タグ機能が追加された場合、将来ここに追加 -->
+        <?php
+        if ($enableUserTags) { //Defined in configv2.php
+            htmlTaglistInUse(1); // 0:All tags (for admin), 1: only visible tags (for visiter)
+        }
+        ?>
+        <div class="genre-ui">
+            <label class="btn-checkbox">
+                <input type="checkbox" name="genre-chkd" value="PR" checked>
+                <span class="btn-content" title="J-POPなど">P,R</span>
+            </label>
+            <label class="btn-checkbox">
+                <input type="checkbox" name="genre-chkd" value="AG" checked>
+                <span class="btn-content" title="アニメ・ゲーム">A,G</span>
+            </label>
+            <label class="btn-checkbox">
+                <input type="checkbox" name="genre-chkd" value="I" checked>
+                <span class="btn-content" title="The Idolmaster">I</span>
+            </label>
+            <label class="btn-checkbox">
+                <input type="checkbox" name="genre-chkd" value="V" checked>
+                <span class="btn-content" title="ボカロ">V</span>
+            </label>
+            <label class="btn-checkbox">
+                <input type="checkbox" name="genre-chkd" value="o" checked>
+                <span class="btn-content" title="オリ曲・Vシンガー曲">o</span>
+            </label>
+        </div>
     </div>
 </div>
 
@@ -189,12 +199,43 @@ $icode2char = ['1' => '数字・英字', 'a' => 'あ（ゔ）', 'k' => 'か', 's
                 $order = $sortby;
                 $limit = '';
                 $ltdclass = ''; //for smrg utalist custom
-                //$s = $db->query("select tbsong.songid,tbsong.arrng,tbsong.sname,tbsong.yomi,tbsong.artist,tbsong.tieup,tbsong.vocap,tbsong.genre,tbsong.relsd from tbsong where {$nomedia}  {$on_genre}   {$having} {$order} {$limit} ;");
-                $s = $db->query("select tbsong.songid,tbsong.arrng,tbsong.sname,tbsong.yomi,tbsong.artist,tbsong.tieup,tbsong.vocap,tbsong.genre,tbsong.relsd,count(*),max(evdate) from tbvocal join tbsong on tbvocal.songid=tbsong.songid and tbvocal.arrng=tbsong.arrng  join tbevent using(evwcode) where {$divide}  {$on_genre} group by tbvocal.songid,tbvocal.arrng  {$having} {$order} {$limit} ;");
+                // $s = $db->query("select tbsong.songid,tbsong.arrng,tbsong.sname,tbsong.yomi,tbsong.artist,tbsong.tieup,tbsong.vocap,tbsong.genre,tbsong.relsd,count(*),max(evdate) from tbvocal join tbsong on tbvocal.songid=tbsong.songid and tbvocal.arrng=tbsong.arrng  join tbevent using(evwcode) where {$divide}  {$on_genre} group by tbvocal.songid,tbvocal.arrng  {$having} {$order} {$limit} ;");
 
 
-                //print "<div class=\"list_index\" id=\"song_{$index}\"></div><div class=\"songlistanchor\">{$pagemarker}</div>";
 
+                $sql = "SELECT 
+    tbsong.songid,
+    tbsong.arrng,
+    tbsong.sname,
+    tbsong.yomi,
+    tbsong.artist,
+    tbsong.tieup,
+    tbsong.vocap,
+    tbsong.genre,
+    tbsong.relsd,
+    count(*),
+    max(evdate),
+    COALESCE(tags_sub.tags, '') AS tags
+FROM tbvocal
+JOIN tbsong 
+    ON tbvocal.songid = tbsong.songid 
+    AND tbvocal.arrng = tbsong.arrng
+JOIN tbevent 
+    USING(evwcode)
+LEFT JOIN (
+    SELECT 
+        songid, 
+        arrng, 
+        GROUP_CONCAT(tagid) AS tags 
+    FROM tbsongtag 
+    GROUP BY songid, arrng
+) AS tags_sub 
+    ON tbsong.songid = tags_sub.songid 
+    AND tbsong.arrng = tags_sub.arrng
+WHERE {$nomedia}  {$on_genre} 
+GROUP BY tbvocal.songid, tbvocal.arrng  {$having} {$order} {$limit} ;";
+
+                $s = $db->query($sql);
 
                 while ($row = $s->fetch(PDO::FETCH_ASSOC)) {
                     if ($index != "1" and preg_match('/^[a-zA-Z0-9]/', $row["sname"])) {
@@ -226,7 +267,8 @@ $icode2char = ['1' => '数字・英字', 'a' => 'あ（ゔ）', 'k' => 'か', 's
                     } elseif ($count > 2) {
                         $boldcss4helper = 'table-grid strong4h';
                     }
-
+                    //user tag
+                    $usertags = $row['tags'] !== '' ? str_replace(',', ' ', $row['tags']) : '';
 
                     // 現在から6ヶ月前の日付
                     // 比較する日付（DateTimeオブジェクト）
@@ -236,7 +278,11 @@ $icode2char = ['1' => '数字・英字', 'a' => 'あ（ゔ）', 'k' => 'か', 's
                     if ($count > 1 && $targetDate < $sixMonthsAgo) {
                         $systemTag = "WITW"; //WITW waiting in the wings 最近半年以内に歌われていない & 2回以上歌われた
                     }
-                    $tags = $systemTag;
+                    //$tags = $systemTag;
+                    //タグを' 'で結合
+                    $parts = array_filter([$systemTag, $usertags], fn($v) => $v !== '');
+                    $tags = implode(' ', $parts);
+
                     $genre = e($row['genre']);
                     $yomi1 = mb_substr($row['yomi'], 0, 1) . '*';
                     if ($index == '1') {

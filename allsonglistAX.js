@@ -148,3 +148,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+//モバイル向けタグUI
+const toggleBtn = document.getElementById('menuToggle');
+const actions = document.getElementById('flexActions');
+
+// アイコンタップで開閉
+toggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    actions.classList.toggle('is-open');
+});
+
+// 画面のどこか別の場所をタップしたら閉じる
+document.addEventListener('click', (e) => {
+    if (!actions.contains(e.target)) {
+        actions.classList.remove('is-open');
+    }
+});

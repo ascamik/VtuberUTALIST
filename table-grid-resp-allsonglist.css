@@ -1,6 +1,8 @@
 #song-th-row {
     position: sticky;
     top: 0px;
+    background-color: #fbf8dd;
+    z-index: 2;
 
 }
 
@@ -22,11 +24,16 @@ div.songlistanchor {
 
 }
 
-.tagh-cloud {
+.toggle-icon {
+    display: none;
+}
+
+/*
+.tag-cloud {
     overflow: scroll;
     white-space: nowrap;
 }
-
+*/
 
 .table-grid {
     display: grid;
@@ -60,6 +67,7 @@ div.songlistanchor {
     background-color: #FFF;
     border-radius: 12px;
     border: #decefc solid 2px;
+
 }
 
 .cell:nth-child(2) {
@@ -161,6 +169,11 @@ div.songlistanchor {
     height: 1.4rem;
 }
 
+.adminnavi {
+    border: 1px #e9a852 solid;
+    background-color: #e9a852;
+}
+
 @media (min-width: 900px) {
     .tagh-cloud {
         overflow: visible;
@@ -254,4 +267,49 @@ div.songlistanchor {
         width: max-content;
         min-width: 6rem;
     }
+}
+
+@media (max-width: 768px) {
+    .menu-wrapper {
+        position: relative;
+    }
+
+
+    .toggle-icon {
+        display: block;
+        padding: 8px;
+        border: none;
+        border-right: 1px #cba4ff solid;
+        background-color: #FFF;
+        cursor: pointer;
+    }
+
+
+    .tag-cloud {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+        white-space: nowrap;
+    }
+
+    /* クラスが付いたら表示 */
+    .tag-cloud.is-open {
+        display: flex;
+    }
+
+
+
+
+
+
+
+
+
+
 }
