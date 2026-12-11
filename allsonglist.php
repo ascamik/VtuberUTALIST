@@ -232,7 +232,7 @@ LEFT JOIN (
 ) AS tags_sub 
     ON tbsong.songid = tags_sub.songid 
     AND tbsong.arrng = tags_sub.arrng
-WHERE {$nomedia}  {$on_genre} 
+WHERE {$divide}  {$on_genre} 
 GROUP BY tbvocal.songid, tbvocal.arrng  {$having} {$order} {$limit} ;";
 
                 $s = $db->query($sql);
