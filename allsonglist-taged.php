@@ -388,8 +388,20 @@ GROUP BY tbvocal.songid, tbvocal.arrng  {$having} {$order} {$limit} ;";
 </dialog>
 <dialog id="tagCreateDialog">
     <form id="tagCreate">
-        <label for="tagname">新規タグ</label>
+        <label for="tagname">タグの名前を入力</label>
         <input type="text" id="tagname" required>
+        <label for="cmd">処理内容を選択</label>
+
+        <select id="cmd" name="cmd">
+            <option value="A">この名前で新規タグ作成</option>
+            <option value="D">この名前のタグを削除（付いている曲がないとき）</option>
+            <option value="R0">この名前のタグをランク0（非表示）に</option>
+            <option value="R1">この名前のタグをランク1（初期状態）に</option>
+
+
+
+        </select>
+
         <div class="dialog-buttons">
             <button type="button" id="saveNewTagBtn">作成</button>
             <!--<button type="button" id="deleteTagBtn">削除</button>-->

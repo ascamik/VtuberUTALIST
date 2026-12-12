@@ -16,17 +16,31 @@ saveNewTagBtn.addEventListener('click', async () => {
     const formData = new FormData();
 
     formData.append('tagname', tagname.value);
+    formData.append('cmd', cmd.value);
 
 
     if (tagname.value == '') {
 
-        alert('作りたいタグの名前を入力してください');
+        alert('タグの名前を入力してください');
+        return;
+    }
+    const input = tagname.value;
+    // 改行を統一し、絵文字も1文字としてカウント
+    const normalized = input.replace(/\r\n|\r/g, '\n');
+    const charCount = [...normalized].length;
+
+    if (charCount > 100) {
+        alert('長過ぎます。最大100文字以内ですが、できるだけ簡潔にしてください');
         return;
     }
 
+
+
+
+
     const response =
         await fetch(
-            'tagcreateapi.php',
+            'tagmasterapi.php',
             {
                 method: 'POST',
                 body: formData
@@ -40,7 +54,7 @@ saveNewTagBtn.addEventListener('click', async () => {
         alert(result.message);
         return;
     } else {
-        alert("正常に登録しました");
+        alert(result.message);
     }
     dialog.close();
     //reload とくにタグ編集モーダルから開いた場合のために
