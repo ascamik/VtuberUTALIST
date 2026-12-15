@@ -70,11 +70,11 @@ putHtmlHeaderV2($title, $h1,  $h2, $aditionalcss);
 <div class="menu-wrapper">
     <div class="tag-cloud" id="flexActions"><!-- タグ選択UI  -->
         <img src="filter.svg">
-        <label class="btn-checkbox">
+        <label class="btn-checkbox system-tag">
             <input type="checkbox" name="tag-chkd" value="O1">
             <span class="btn-content" title="１回のみ歌唱">1回</span>
         </label>
-        <label class="btn-checkbox">
+        <label class="btn-checkbox system-tag">
             <input type="checkbox" name="tag-chkd" value="WITW">
             <span class="btn-content" title="半年以内に歌っていない（歌唱歴２回以上）">最近歌ってない</span>
         </label>
