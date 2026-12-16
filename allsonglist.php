@@ -268,7 +268,11 @@ GROUP BY tbvocal.songid, tbvocal.arrng  {$having} {$order} {$limit} ;";
                         $boldcss4helper = 'table-grid strong4h';
                     }
                     //user tag
-                    $usertags = $row['tags'] !== '' ? str_replace(',', ' ', $row['tags']) : '';
+                    if ($enableUserTags) {
+                        $usertags = $row['tags'] !== '' ? str_replace(',', ' ', $row['tags']) : '';
+                    } else {
+                        $usertags = '';
+                    }
 
                     // 現在から6ヶ月前の日付
                     // 比較する日付（DateTimeオブジェクト）
