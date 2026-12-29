@@ -70,8 +70,7 @@ CREATE TABLE `tbvtuber` (
 -- テーブルのインデックス `tbsongtag`
 --
 ALTER TABLE `tbsongtag`
-  ADD PRIMARY KEY (`songid`,`arrng`,`tagid`),
-  ADD UNIQUE KEY `songid` (`songid`);
+  ADD PRIMARY KEY (`songid`,`arrng`,`tagid`);
 
 --
 -- テーブルのインデックス `tbtag`

@@ -900,7 +900,7 @@ ALTER TABLE `tbsong`
 -- テーブルのインデックス `tbsongtag`
 --
 ALTER TABLE `tbsongtag`
-  ADD PRIMARY KEY (`songid`,`arrng`,`tagid`),
+  ADD PRIMARY KEY (`songid`,`arrng`,`tagid`);
 
 --
 -- テーブルのインデックス `tbtag`
